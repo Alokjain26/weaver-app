@@ -234,6 +234,6 @@ elif menu == "💰 Payments":
         st.metric("Total Pending", f"₹{q('SELECT SUM(payment) as v FROM issues WHERE status=\'RECEIVED\' AND paid=0')['v'][0] or 0:.0f}")
 
 
----
+
 
 #
