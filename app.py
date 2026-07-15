@@ -82,8 +82,11 @@ if menu == "📊 Dashboard":
     df = q("""SELECT i.id as ID, w.name as Weaver, b.beam_no as Beam,
               i.idate as Date, i.status as Status
               FROM issues i JOIN weavers w ON i.weaver_id=w.id
-              JOIN beams b ON i.beam_id=b.id ORDER BY i.id DESC LIMIT 10""")
-    st.dataframe(df, use_container_width=True) if not df.empty else st.info("No activity yet")
+              JOIN beams b ON i.beam_id=b.id ORDER BY i.id DESC LIMIT 10""")    if not df.empty:
+        st.dataframe(df, use_container_width=True)
+    else:
+        st.info("No activity yet")
+    
 
 # ---------------- YARN ----------------
 elif menu == "🧶 Yarn":
