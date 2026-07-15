@@ -232,7 +232,7 @@ elif menu == "💰 Payments":
             run("UPDATE issues SET paid=? WHERE id=?", (1 if cur_paid == 0 else 0, labels[sel]))
             st.rerun()
         st.metric("Total Pending", f"₹{q('SELECT SUM(payment) as v FROM issues WHERE status=\'RECEIVED\' AND paid=0')['v'][0] or 0:.0f}")
-```
+``
 
 ---
 
